@@ -7,6 +7,7 @@
 <style>
   :root {
     --red: #ff4655;
+    --red-deep: #bd3944;
     --dark: #0f1923;
     --card: #1a242e;
     --line: rgba(255,255,255,.08);
@@ -14,35 +15,37 @@
     --text: #f1efe8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   body {
     min-height: 100vh;
     background:
-      radial-gradient(1200px 600px at 85% -10%, rgba(255,70,85,.22), transparent 60%),
-      radial-gradient(800px 500px at -10% 110%, rgba(85,150,255,.12), transparent 60%),
+      linear-gradient(135deg, rgba(255,70,85,.10) 0%, transparent 45%),
+      radial-gradient(1200px 600px at 85% -10%, rgba(255,70,85,.25), transparent 60%),
+      radial-gradient(900px 500px at -15% 110%, rgba(85,150,255,.12), transparent 60%),
       var(--dark);
     color: var(--text);
     font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
     display: flex; justify-content: center;
     padding: 24px 16px 40px;
   }
-  .wrap { width: 100%; max-width: 560px; }
+  .wrap { width: 100%; max-width: 600px; }
   .tag {
     display: inline-block; font-size: 12px; letter-spacing: 3px;
-    color: var(--red); border: 1px solid rgba(255,70,85,.4);
+    color: var(--red); border: 1px solid rgba(255,70,85,.45);
     padding: 4px 10px; border-radius: 2px; margin-bottom: 18px; font-weight: 600;
   }
-  h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.15; letter-spacing: 1px; margin-bottom: 10px; }
+  h1 { font-size: clamp(30px, 8vw, 46px); line-height: 1.1; letter-spacing: 1px; margin-bottom: 12px; font-weight: 900; }
   h1 span { color: var(--red); }
-  .sub { color: var(--mute); font-size: 15px; line-height: 1.7; margin-bottom: 26px; }
+  .sub { color: var(--mute); font-size: 15px; line-height: 1.75; margin-bottom: 26px; }
   .bar { height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
   .bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width .3s ease; }
-  .count { font-size: 13px; color: var(--mute); margin-bottom: 22px; letter-spacing: 1px; }
+  .count { font-size: 13px; color: var(--mute); margin-bottom: 20px; letter-spacing: 1px; }
   .q { font-size: 21px; font-weight: 700; line-height: 1.55; margin-bottom: 20px; min-height: 66px; }
   .opt {
     display: block; width: 100%; text-align: left;
     background: var(--card); color: var(--text);
-    border: 1px solid var(--line); border-left: 3px solid rgba(255,70,85,.5);
-    border-radius: 6px; padding: 16px 18px; margin-bottom: 12px;
+    border: 1px solid var(--line); border-left: 3px solid rgba(255,70,85,.55);
+    border-radius: 6px; padding: 15px 18px; margin-bottom: 12px;
     font-size: 16px; line-height: 1.6; cursor: pointer;
     font-family: inherit; transition: transform .12s, border-color .12s, background .12s;
   }
@@ -51,19 +54,42 @@
   .opt:active { transform: scale(.985); }
   .fade { animation: fade .28s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
   .result { display: none; }
   .result.show { display: block; animation: fade .35s ease; }
-  .code {
-    font-size: clamp(54px, 16vw, 86px); font-weight: 900; letter-spacing: 6px;
-    color: var(--red); line-height: 1; margin-bottom: 8px;
-    text-shadow: 0 0 40px rgba(255,70,85,.35);
+  .hero {
+    background: linear-gradient(135deg, rgba(255,70,85,.20), rgba(255,70,85,.04));
+    border: 1px solid rgba(255,70,85,.35);
+    border-radius: 10px; padding: 22px 22px 20px; margin-bottom: 14px;
+    position: relative; overflow: hidden;
   }
-  .nickname { font-size: 26px; font-weight: 800; margin-bottom: 18px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; }
-  .panel h3 { font-size: 12px; color: var(--red); letter-spacing: 3px; margin-bottom: 10px; font-weight: 700; }
-  .panel p { font-size: 16px; line-height: 1.75; color: #e4e1d8; }
+  .hero::after { content: "VALORANT MBTI"; position: absolute; right: -10px; bottom: -8px; font-size: 40px; font-weight: 900; color: rgba(255,255,255,.04); white-space: nowrap; letter-spacing: 2px; }
+  .code { font-size: clamp(52px, 15vw, 80px); font-weight: 900; letter-spacing: 5px; color: var(--red); line-height: 1; margin-bottom: 8px; text-shadow: 0 0 40px rgba(255,70,85,.35); }
+  .nickname { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .tagline { font-size: 16px; color: #ffd0d4; line-height: 1.6; font-weight: 600; }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+  .panel h3 { font-size: 12px; color: var(--red); letter-spacing: 3px; margin-bottom: 12px; font-weight: 700; }
+  .panel p { font-size: 16px; line-height: 1.8; color: #e4e1d8; }
+  .panel p + p { margin-top: 8px; }
+
+  .dim { margin-bottom: 14px; }
+  .dim:last-child { margin-bottom: 0; }
+  .dim-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); letter-spacing: 1px; margin-bottom: 6px; }
+  .dim-track { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: rgba(255,255,255,.06); margin-bottom: 6px; }
+  .dim-left { background: var(--red); }
+  .dim-right { background: rgba(255,70,85,.28); }
+  .dim-cap { font-size: 13px; color: #b7c1c8; line-height: 1.6; }
+  .dim-cap b { color: #fff; }
+
   .chars { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { background: rgba(255,70,85,.12); border: 1px solid rgba(255,70,85,.35); color: #ffd0d4; padding: 5px 14px; border-radius: 100px; font-size: 14px; }
+
+  .duo { display: flex; gap: 12px; flex-wrap: wrap; }
+  .duo > div { flex: 1; min-width: 140px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .duo h4 { font-size: 12px; color: var(--red); letter-spacing: 2px; margin-bottom: 6px; }
+  .duo p { font-size: 14px; line-height: 1.7; color: #d9d6cd; }
+
   .actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
   .btn {
     flex: 1; min-width: 130px; padding: 13px 18px; border-radius: 6px; cursor: pointer;
@@ -80,21 +106,46 @@
 <div class="wrap">
   <div class="tag">VALORANT · MBTI</div>
   <h1>你是哪种<span>瓦友</span>？</h1>
-  <p class="sub">8 道题，看看你在瓦罗兰特里是哪一挂的。<br>凭第一反应选，别想太多。</p>
+  <p class="sub">12 道题，从起枪、皮肤到残局，看看你在瓦罗兰特里是哪一挂的。<br>凭第一反应选，别想太多。</p>
 
   <div id="quiz">
     <div class="bar"><i id="barFill"></i></div>
-    <div class="count" id="count">01 / 08</div>
+    <div class="count" id="count">01 / 12</div>
     <div class="q" id="qText"></div>
     <div id="options"></div>
   </div>
 
   <div class="result" id="result">
-    <div class="code" id="code"></div>
-    <div class="nickname" id="nickname"></div>
+    <div class="hero">
+      <div class="code" id="code"></div>
+      <div class="nickname" id="nickname"></div>
+      <div class="tagline" id="tagline"></div>
+    </div>
+
+    <div class="panel"><h3>你的四维画像</h3><div id="dims"></div></div>
+
     <div class="panel"><h3>你打瓦是这样的</h3><p id="desc"></p></div>
+
+    <div class="panel"><h3>起枪哲学</h3><p id="weapon"></p></div>
+
+    <div class="panel"><h3>皮肤体检</h3><p id="skins"></p></div>
+
     <div class="panel"><h3>契合的英雄</h3><div class="chars" id="chars"></div></div>
-    <div class="panel"><h3>一句话忠告</h3><p id="advice"></p></div>
+
+    <div class="duo">
+      <div><h4>你的高光</h4><p id="strength"></p></div>
+      <div><h4>你的死穴</h4><p id="weakness"></p></div>
+    </div>
+
+    <div class="panel" style="margin-top:14px"><h3>你的口头禅</h3><p id="quote"></p></div>
+
+    <div class="duo">
+      <div><h4>合拍的队友</h4><p id="mates"></p></div>
+      <div><h4>最怕遇上</h4><p id="rivals"></p></div>
+    </div>
+
+    <div class="panel" style="margin-top:14px"><h3>一句话忠告</h3><p id="advice"></p></div>
+
     <div class="actions">
       <button class="btn" id="again">再测一次</button>
       <button class="btn ghost" id="copy">复制结果</button>
@@ -107,38 +158,254 @@
 
 <script>
 const questions = [
-  { q: "开局倒计时刚结束，你是防守方——", a: ["开麦喊一句：「都去哪？说一声」", "E"], b: ["看队友往哪走，跟着就行", "I"] },
-  { q: "一波团打输了，下回合开始前——", a: ["开麦复盘两句：「刚那波别急着上」", "E"], b: ["自己心里想想，默默换个打法", "I"] },
-  { q: "进攻方，点已经报好了，要你封烟——", a: ["用练熟的老点位，闭眼都能扔中", "S"], b: ["临场估个角度，试试新扔法", "N"] },
-  { q: "你听到脚步声，但没看到人——", a: ["先报点：「A 大有人，两个」", "S"], b: ["开始猜他是不是绕后去了", "N"] },
-  { q: "队友一个关键技能放空了，还害你死了——", a: ["「你这个可以留到下一波」", "T"], b: ["「没事没事，下把打回来」", "F"] },
-  { q: "残局 1v2，手里还有技能和闪现——", a: ["算时间、算血线、找最优解", "T"], b: ["脑子里只有一个念头：别让队友失望", "F"] },
-  { q: "每一局开始前，你的习惯是——", a: ["先想好谁守哪、谁去哪", "J"], b: ["进去再说，见机行事", "P"] },
-  { q: "排位连跪两把之后——", a: ["停下来复盘，看看录像再打", "J"], b: ["再来一把，冲就完了", "P"] }
+  { q: "排位开局，队友都还没说话——", a: ["我先开麦：「走哪？」", "E"], b: ["等队友先开口，我打信号就行", "I"] },
+  { q: "你一波 1v3 残局打下来——", a: ["立刻开麦嗷嗷叫：「看到没！」", "E"], b: ["自己偷偷笑，下把再说", "I"] },
+  { q: "新认识的朋友说想一起打瓦——", a: ["直接拉进语音，边打边聊", "E"], b: ["先拉他打几把匹配，熟一点再说", "I"] },
+
+  { q: "打靶场练枪，你一般是——", a: ["练熟最顺手的那把，一发一个", "S"], b: ["各种枪换着玩，试试新花样", "N"] },
+  { q: "选皮肤，你更看重——", a: ["手感、声音、换弹动作，实打实的", "S"], b: ["概念、特效和背景故事，越中二越爱", "N"] },
+  { q: "新地图上线——", a: ["先跑图背点位、练烟", "S"], b: ["直接进匹配，边打边摸", "N"] },
+
+  { q: "排位连跪三把，队友开始甩锅——", a: ["「别吵了，问题在哪说清楚」", "T"], b: ["「没事没事，下把打回来」", "F"] },
+  { q: "残局 1v2，手里还有技能和闪现——", a: ["算血量、算时间、找最优解", "T"], b: ["脑子里只有一句：别让队友失望", "F"] },
+  { q: "队友花大钱起了把好枪，结果一枪没中——", a: ["「好看是好看，练练枪吧」", "T"], b: ["「好看就行，帅是一辈子的事」", "F"] },
+
+  { q: "每局买枪，你的习惯是——", a: ["心里有张经济表：啥时候 eco、啥时候强起，都算好了", "J"], b: ["看价钱和手气，想买啥买啥", "P"] },
+  { q: "每一局开局，你一般会——", a: ["先商量好：谁去哪、谁拿包、谁架枪", "J"], b: ["冲出去看情况，见机行事", "P"] },
+  { q: "赛季结束前想冲段位，你——", a: ["定好每天打几把、练什么，照计划来", "J"], b: ["最后一晚通宵，信自己能冲上去", "P"] }
+];
+
+const dimCaps = {
+  E: "<b>外放型</b>：话多、爱张罗，语音是你的第二把武器。",
+  I: "<b>内敛型</b>：话少、自己消化，队友常常低估你。",
+  S: "<b>务实派</b>：信手感、信数据、信练熟的老点位。",
+  N: "<b>直觉派</b>：爱脑补、爱整活，路子野得没边。",
+  T: "<b>理性脑</b>：先算账，再开枪。",
+  F: "<b>感性派</b>：先顾人，再说赢。",
+  J: "<b>计划派</b>：提前想好每一步，讨厌失控。",
+  P: "<b>随性派</b>：走到哪算哪，临场发挥最行。"
+};
+
+const dimNames = [
+  { l: "E", r: "I", name: "能量来源" },
+  { l: "S", r: "N", name: "信息偏好" },
+  { l: "T", r: "F", name: "决策方式" },
+  { l: "J", r: "P", name: "行动节奏" }
 ];
 
 const types = {
-  ESTJ: { nick: "教学式指挥", desc: "开局站位你分好，谁不听指挥你点谁名。你的麦是队伍里最响的，报点比导航还准。输了不是你菜，是队友没跟上。", chars: ["炼狱", "零"], advice: "嗓门收一点点，队友不是不听，是听不过来。" },
-  ESTP: { nick: "热血单推人", desc: "哪里枪响往哪钻，不等队友，不等烟，先干了再说。要么一打三封神，要么第一个进观战席。", chars: ["雷兹", "不死鸟"], advice: "冲之前看一眼小地图，就一眼。" },
-  ESFJ: { nick: "队妈", desc: "谁没枪你丢，谁难受你哄，谁没血你奶。操心全队吃喝拉撒，自己是全场最后一个倒的。", chars: ["贤者", "斯凯"], advice: "你也得有人管，别总把自己的血包让出去。" },
-  ESFP: { nick: "气氛组组长", desc: "赢了嗷嗷叫，输了笑得更响。对你来说这局打得好不好不重要，重要的是玩得开心。", chars: ["不死鸟", "霓虹"], advice: "开心归开心，靶场也顺手去一趟。" },
-  ENTJ: { nick: "战术大脑", desc: "开局十秒钟，你已经在脑子里演完了一整套进攻。谁打哪、什么时候拉、什么时候转点，统统安排明白。", chars: ["零", "猎枭"], advice: "队友不是兵，偶尔问问他们想怎么打。" },
-  ENTP: { nick: "鬼点子王", desc: "你的想法一天八百个，每一个都让队友瞳孔地震。正经战术你不爱用，偏要搞点邪修。", chars: ["夜露", "霓虹"], advice: "骚套路先跟队友说一声，别让人猝不及防。" },
-  ENFJ: { nick: "带队大哥", desc: "一边布置战术一边给队友打气。谁心态崩了你第一个发现，还顺手把人扶起来。", chars: ["猎枭", "斯凯"], advice: "你也别太操心，有时候得让队友自己长。" },
-  ENFP: { nick: "快乐自由人", desc: "今天想玩啥英雄看心情，点位记不住几个但玩得很投入。打瓦对你来说就是大型社交现场。", chars: ["捷风", "不死鸟"], advice: "快乐是真的快乐，练枪也是真要练枪。" },
-  ISTJ: { nick: "老实打工人", desc: "该报的点一个不漏，该守的位置一步不移。不花哨，不骚操作，但队友永远知道你在哪。", chars: ["零", "炼狱"], advice: "偶尔也可以信一下自己的枪，别总等队友。" },
-  ISTP: { nick: "冷面枪男", desc: "话不多，枪很稳。语音里一片嘈嘈切切，你安安静静拉了一枪爆头。", chars: ["捷风", "蝰蛇"], advice: "偶尔开个麦，队友还以为你掉线了。" },
-  ISFJ: { nick: "默默守护者", desc: "队友一倒你第一个冲过去拉人，烟和闪都留着给队友用。赢了你不抢功，输了你不甩锅。", chars: ["贤者", "斯凯"], advice: "拉人前先确认没人蹲你，别把自己也搭进去。" },
-  ISFP: { nick: "手感选手", desc: "状态来了谁也挡不住，状态没了就蹲角落数弹壳。你不太爱说话，但枪法是个谜。", chars: ["霓虹", "捷风"], advice: "手感这东西吧，多热热身它就来。" },
-  INTJ: { nick: "冷面指挥", desc: "算得比谁都多，说得比谁都少。一句话说完，队友半天才反应过来原来你是在下大棋。", chars: ["零", "黑梦"], advice: "下棋的时候记得告诉队友你的棋子往哪走。" },
-  INTP: { nick: "理论大师", desc: "战术能给你讲半小时，什么烟怎么封、什么点位怎么卡，头头是道。一上战场：啊，我怎么死了。", chars: ["奇乐", "零"], advice: "理论都对，差的是开那把靶场。" },
-  INFJ: { nick: "安静读心", desc: "你总能在最意想不到的地方冒出来，好像提前知道对面要去哪。队友一回头，你已经把人处理了。", chars: ["黑梦", "斯凯"], advice: "别总一个人扛，偶尔也叫上队友。" },
-  INFP: { nick: "佛系看风景", desc: "输赢随缘，打着打着开始看地图风景。但队友一句「打得好」，你能开心一整晚。", chars: ["暮蝶", "贤者"], advice: "你其实不菜，就是对自己太客气了。" }
+  ESTJ: {
+    nick: "战术教官", tagline: "我的麦，就是这个队的战术板。",
+    desc: "开局十秒，你脑子里已经画好了这张图的走位：谁守哪个口、谁去拉枪线、谁留技能打回防。队友听指挥的时候，你带的队像开了上帝视角；队友不听的时候，你能在语音里把他们从头念到尾。你嘴上凶，心其实比谁都软——真输了，第一个说「我的」的也是你。",
+    weapon: "狂徒 / 正义，配一身的烟和闪光。你买枪不是看心情，是看「这把该不该赢」。能一枪解决的事，绝不多磨叽。",
+    skins: "要的就是响。冠军系列那种带击杀音效的，打起来跟踩点一样，越打越上头。",
+    chars: ["炼狱", "零"],
+    strength: "带队节奏、报点清楚、说干就干",
+    weakness: "队友不听话时血压飙升，容易自己先上头",
+    quote: "「都听我指挥，这把能赢。」",
+    mates: "ESFP、ENFP——能被你吼还不记仇的乐天派。",
+    rivals: "说了八百遍还要单走的人。",
+    advice: "少说两句「你早该这样」，他们真会听的。"
+  },
+  ESTP: {
+    nick: "热血单推人", tagline: "烟还没散，人已经上去了。",
+    desc: "你不是不知道要等队友，你就是懒得等。看见人就想点，听见枪声就想追，残局越乱你越兴奋。打得好一打三封神，打不好第一个上观战席。你从不复盘太久，输了下一把再冲就完了。",
+    weapon: "幻象或者干脆骇灵，见面先泼一梭子再说。经济是什么？能起就起，起不了就手枪硬冲。",
+    skins: "花里胡哨、换弹动作越拽越爱，最好身上还带点光。",
+    chars: ["雷兹", "不死鸟"],
+    strength: "开团快、敢打敢拼、气势压人",
+    weakness: "冲动、上头，容易开场送一血",
+    quote: "「别等烟了，跟上我！」",
+    mates: "ENFJ、ISFJ——能替你兜底的人。",
+    rivals: "在后面磨磨蹭蹭架半天的一缩。",
+    advice: "冲之前瞄一眼小地图，就一眼。"
+  },
+  ESFJ: {
+    nick: "队妈", tagline: "枪我可以不买，我的队友必须活着。",
+    desc: "谁没枪你丢，谁残血你奶，谁心态崩了你第一个听出来。经济紧张的时候你宁可自己拿经典，也要给大哥攒一把大枪。你打瓦不是来杀人的，是来照顾这一大家子的。",
+    weapon: "经典加满身技能，钱都花在队友身上。偶尔起把便宜的冲锋枪，够用就行。",
+    skins: "暖色系、治愈系，皮肤不好看都不好意思发朋友圈。",
+    chars: ["贤者", "斯凯"],
+    strength: "补位、奶人、气氛稳得像老母亲",
+    weakness: "太操心，常常委屈自己",
+    quote: "「没事，枪我丢你，你上。」",
+    mates: "ESTP、ENTJ——他们负责冲，你负责兜。",
+    rivals: "拿了你的枪还骂队友的人。",
+    advice: "你也得有人管，别总把自己的血包让出去。"
+  },
+  ESFP: {
+    nick: "气氛组长", tagline: "赢要嗷嗷叫，输了笑得更响。",
+    desc: "你是队伍里的气氛担当。每局开始前都要嚎一嗓子，打出好球能原地起飞，输了也嘻嘻哈哈下把再来。段位对你来说就是个数字，重要的是有人陪你开黑、一起发疯。",
+    weapon: "蜂刺、骇灵——快、吵、爽就完了。有钱了偶尔来把狂徒，打不中也能听个响。",
+    skins: "特效拉满、颜色越亮越好，越花越带劲。",
+    chars: ["不死鸟", "霓虹"],
+    strength: "带气氛、敢冲、输了也不崩",
+    weakness: "上头、爱起哄，经常忘了看经济",
+    quote: "「兄弟们这把节目效果拉满！」",
+    mates: "ISTJ、ISFJ——能把你从作死边缘拽回来的人。",
+    rivals: "赢了都要冷着脸训人的。",
+    advice: "开心归开心，靶场也顺手去一趟。"
+  },
+  ENTJ: {
+    nick: "战术大脑", tagline: "这把怎么打，我刚在脑子里已经演完了。",
+    desc: "开局十秒钟，你已经把一整局的剧本都写好了：谁打 A、谁绕后、几秒拉、什么时候转点。你讨厌失控的局面，更讨厌说不清楚的话。你觉得队友不是不会打，只是还没被你安排明白。",
+    weapon: "猎枭弓配狂徒，信息拉满，指哪打哪。每局买什么，你心里那张表已经安排得明明白白。",
+    skins: "极简、冷峻、带点科技感的最对味。",
+    chars: ["零", "猎枭"],
+    strength: "大局观、决策果断、控场能力强",
+    weakness: "太强势，听不进别人的意见",
+    quote: "「按我说的打，出了问题我负责。」",
+    mates: "ISFJ、ESFJ——能把你的计划落到位的人。",
+    rivals: "计划说不清、还非要说「我来指挥」的。",
+    advice: "队友不是兵，偶尔问问他们想怎么打。"
+  },
+  ENTP: {
+    nick: "鬼点子王", tagline: "正经套路不玩，我偏要整点邪修。",
+    desc: "你的脑子里一天八百个坏主意：假的转点、假的假转点、贴脸蹲人、拿技能骗技能。成了就发朋友圈，没成也能把队友逗笑。让你按标准点位一板一眼打，比输还难受。",
+    weapon: "奥丁、判官，谁能想到你会掏这个？经济表在你这里只是参考，兴致来了就强起。",
+    skins: "越怪越好、越冷门越爱，最好没人认出来。",
+    chars: ["夜露", "霓虹"],
+    strength: "脑子活、节奏怪、对手摸不透",
+    weakness: "想法太多，容易把队友整懵",
+    quote: "「信我，这波绝对能骗到。」",
+    mates: "ISFJ、ISTJ——能忍住不吐槽你的稳人。",
+    rivals: "一板一眼、开麦只会说「你怎么不按套路打」的。",
+    advice: "骚套路先跟队友说一声，别让人猝不及防。"
+  },
+  ENFJ: {
+    nick: "带队大哥", tagline: "我来带你们赢，顺便哄好每一个人。",
+    desc: "你一边布置战术一边给队友打气，谁没信心了你第一个拍肩膀。你能在语音里把五个人拧成一股绳，也能在输了的时候把锅全揽下来。你是那种打完了大家都想加好友的人。",
+    weapon: "猎枭、斯凯，看得见全局，也照得到队友。起枪你向来大方，该省的时候也省得住。",
+    skins: "大气、有格调，不张扬但很贵气。",
+    chars: ["猎枭", "斯凯"],
+    strength: "鼓舞人心、协调队内、稳得住场面",
+    weakness: "太在意别人的感受，自己累了也不说",
+    quote: "「这把交给我，你们放心打。」",
+    mates: "INFP、ISFP——会被你暖到的那几位。",
+    rivals: "输了就骂队友的人。",
+    advice: "你也别太操心，有时候得让队友自己长。"
+  },
+  ENFP: {
+    nick: "快乐自由人", tagline: "今天想玩啥英雄？看心情。",
+    desc: "每一把都想试试新东西，点位记不住几个但玩得很投入。对你来说，瓦就是个大型社交现场：聊着聊着就开了一把，打着打着又聊起来了。输赢随缘，开心是真的。",
+    weapon: "奥丁、恶灵，玩得开心比啥都重要。起枪全看当时的心情，强起失败就大笑着下一把。",
+    skins: "看心情买，新出的先冲了再说。",
+    chars: ["捷风", "不死鸟"],
+    strength: "积极、好玩、心态超好",
+    weakness: "三分钟热度，注意力容易飞走",
+    quote: "「这把我来整个活！」",
+    mates: "ISTJ、ESTJ——能替你收拾烂摊子的。",
+    rivals: "一开口就嫌你吵的。",
+    advice: "快乐是真的快乐，练枪也是真要练枪。"
+  },
+  ISTJ: {
+    nick: "老实打工人", tagline: "该报的点一个不漏，该守的位一步不移。",
+    desc: "你是队伍里最让人放心的那个：按时值守、听声辨位、报点精确。你不爱抢人头，也不爱出风头，但赛后的数据总能看见你安安静静排在前头。你打的是游戏，也是规矩。",
+    weapon: "狂徒、幻象，经典万金油，稳字当头。经济账算得清：该 eco 绝不手抖，该起枪绝不磨叽。",
+    skins: "经典款、系列款，有品质但不浮夸。",
+    chars: ["零", "炼狱"],
+    strength: "稳定、可靠、执行力强",
+    weakness: "太保守，该莽的时候也没莽",
+    quote: "「A 大两个，一远一近，我先架。」",
+    mates: "ESFP、ENFP——能帮你把胆子练大的。",
+    rivals: "乱买枪、乱冲家、还怪没人跟的。",
+    advice: "偶尔也可以信一下自己的枪，别总等队友。"
+  },
+  ISTP: {
+    nick: "冷面枪男", tagline: "话不多，枪很稳。",
+    desc: "语音里吵成一锅粥，你一个人安安静静拉了一枪爆头。你不爱解释，也懒得争辩，手感和数据就是你唯一的发言。你最喜欢那种打完回头一看，队友已经在屏幕前张着嘴的时刻。",
+    weapon: "暴徒、冥驹，一枪一个，不用废话。起枪只看性价比，从不乱花钱。",
+    skins: "低调有质感的，越沉越好，不要闪瞎眼的。",
+    chars: ["捷风", "蝰蛇"],
+    strength: "枪法狠、心态稳、关键时刻敢对枪",
+    weakness: "不爱沟通，容易被误解成不合群",
+    quote: "「交给我。」",
+    mates: "ESFJ、ENFJ——能替你说话的人。",
+    rivals: "打了 0 杀还嫌你话少指挥你的。",
+    advice: "偶尔开个麦，队友还以为你掉线了。"
+  },
+  ISFJ: {
+    nick: "默默守护者", tagline: "队友一倒，我第一个冲过去拉。",
+    desc: "你的烟永远留给队友，你的闪永远是为别人铺的路。赢了你不抢功，输了你不甩锅。你的 KDA 可能不亮眼，但每场打完，总有人想起你那些「刚刚」的补位和救援。",
+    weapon: "贤者、斯凯，手上的东西都是为队友准备的。自己拿把标配也能打一整晚，经济上从不乱花。",
+    skins: "温柔一点、舒服一点的，看着心静。",
+    chars: ["贤者", "斯凯"],
+    strength: "补位及时、细心、心态稳",
+    weakness: "太照顾别人，常常忘了自己也能杀",
+    quote: "「退后，我拉你。」",
+    mates: "ESTP、ENTJ——冲在前面、需要你的那类人。",
+    rivals: "你救了三次还嫌你慢的。",
+    advice: "拉人前先确认没人蹲你，别把自己也搭进去。"
+  },
+  ISFP: {
+    nick: "手感选手", tagline: "手感来了谁也挡不住，没来就蹲角落数弹壳。",
+    desc: "你的实力像天气，全靠状态。状态好的时候一个人能守一整条线；状态不好的时候，你会安安静静地待在角落里，一个人默默舔伤。你不爱被别人指挥，也不太爱指挥别人。",
+    weapon: "幻象，低调好压枪，手感对了就起飞。起枪跟着感觉走，看到顺眼的就买。",
+    skins: "好看就买，不太看属性，讲究一个眼缘。",
+    chars: ["霓虹", "捷风"],
+    strength: "有灵性、上手快、不讲道理地准",
+    weakness: "状态起伏大，情绪跟着 KD 走",
+    quote: "「别说话，我今天手感很好。」",
+    mates: "ESTJ、ENFJ——能给你搭台子的人。",
+    rivals: "打差了还要被点名批评的局面。",
+    advice: "手感这东西吧，多热热身它就来。"
+  },
+  INTJ: {
+    nick: "冷面指挥", tagline: "算得比谁都多，说得比谁都少。",
+    desc: "你在脑子里下了很大一盘棋，一句话说出来，队友半天才反应过来原来那是命令。你看不上乱打，也不太爱解释；但赢的时候，所有人都会回头看你一眼。",
+    weapon: "零的摄像头、猎枭的箭，先拿到信息再慢慢折磨你。起枪有公式：该省省，该花花。",
+    skins: "黑白灰、几何感，越冷静越好。",
+    chars: ["零", "黑梦"],
+    strength: "布局深、耐心足、看穿对手",
+    weakness: "太冷，不爱沟通，队友有点怕你",
+    quote: "「别急，等人齐了再打。」",
+    mates: "ENFP、ESFP——能把你逗笑的人。",
+    rivals: "不看信息就乱冲的。",
+    advice: "下棋的时候记得告诉队友你的棋子往哪走。"
+  },
+  INTP: {
+    nick: "理论大师", tagline: "战术我懂一千种，就是打不出来。",
+    desc: "地图点位、烟的封法、经济怎么算，你头头是道，能把队友讲得一愣一愣。上战场就另说了——「诶，我怎么死了？」但你不气馁，下一把还是继续研究新套路。",
+    weapon: "奇乐、零，靠脑子和机关，不靠手速。起枪先翻一遍数据，再决定这回合怎么花。",
+    skins: "喜欢搞怪的、有梗的，最好带点书呆子气。",
+    chars: ["奇乐", "零"],
+    strength: "懂套路、有想法、逻辑强",
+    weakness: "理论满分，实操时不时短路",
+    quote: "「这个点位我跟你说，原理是这样的……」",
+    mates: "ESTJ、ESFJ——能把你推上场的人。",
+    rivals: "不听你讲完还有理的人。",
+    advice: "理论都对，差的是开那把靶场。"
+  },
+  INFJ: {
+    nick: "安静读心", tagline: "我总能在你意想不到的地方冒出来。",
+    desc: "你好像提前知道对面要去哪，提前半步等在转角。你不爱张扬，打完了也不多说什么，但队友一回神——一打二已经结束了。你只是轻轻地说了一句：「我有预感的。」",
+    weapon: "黑梦、蝰蛇，读得懂人，也读得懂地图。起枪你会偷偷攒，留到关键回合给对面一个大惊喜。",
+    skins: "神秘感、暗色系、带点故事感的。",
+    chars: ["黑梦", "蝰蛇"],
+    strength: "洞察力强、有耐心、关键时刻很可靠",
+    weakness: "太安静，心事不轻易说",
+    quote: "「没事，他们会从这边来。」",
+    mates: "ENFP、ESFP——能把你的安静补满的人。",
+    rivals: "嘴上没停过、脑子没动过的。",
+    advice: "别总一个人扛，偶尔也叫上队友。"
+  },
+  INFP: {
+    nick: "佛系看风景", tagline: "输赢随缘，开心最重要。",
+    desc: "你打瓦图的是那份沉浸感：地图的风景会看一眼，好看的皮肤会愣一下。你不太在意段位，但队友一句「打得好」，你能开心一整晚。你不是不认真，你只是不喜欢把自己绷太紧。",
+    weapon: "鬼魅、标配，优雅小巧，够用就行。起枪随缘，买不起就安慰自己「经典也有经典的美」。",
+    skins: "梦幻的、带点文艺气的，会心一笑的那种。",
+    chars: ["暮蝶", "贤者"],
+    strength: "脾气好、心态稳、有审美",
+    weakness: "心太软，不太敢跟队友提要求",
+    quote: "「哇，这个皮肤好好看。」",
+    mates: "ESTJ、ENTJ——能带你赢又不会嫌你的人。",
+    rivals: "张嘴就喷人的。",
+    advice: "你其实不菜，就是对自己太客气了。"
+  }
 };
 
 let idx = 0;
 const answers = [];
-
 const $ = id => document.getElementById(id);
 
 function render() {
@@ -154,42 +421,60 @@ function render() {
     const btn = document.createElement("button");
     btn.className = "opt";
     btn.innerHTML = "<b>" + letter + "</b>" + opt[0];
-    btn.onclick = () => {
-      answers.push(opt[1]);
-      idx++;
-      render();
-    };
+    btn.onclick = () => { answers.push(opt[1]); idx++; render(); };
     box.appendChild(btn);
   });
 }
 
-function calc() {
-  const count = l => answers.filter(x => x === l).length;
-  const dim = (a, b) => count(a) >= count(b) ? a : b;
-  return dim("E", "I") + dim("S", "N") + dim("T", "F") + dim("J", "P");
+function counts() {
+  const c = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+  answers.forEach(x => c[x]++);
+  return c;
 }
 
 function showResult() {
   $("barFill").style.width = "100%";
-  $("count").textContent = "08 / 08";
+  $("count").textContent = "12 / 12";
   $("quiz").style.display = "none";
-  const code = calc();
-  const t = types[code];
+
+  const c = counts();
+  let code = "";
+  dimNames.forEach(d => { code += c[d.l] >= c[d.r] ? d.l : d.r; });
+  const type = types[code];
+
   $("code").textContent = code;
-  $("nickname").textContent = "「" + t.nick + "」";
-  $("desc").textContent = t.desc;
-  $("advice").textContent = t.advice;
-  const chars = $("chars");
-  chars.innerHTML = "";
-  t.chars.forEach(c => {
-    const s = document.createElement("span");
-    s.className = "chip";
-    s.textContent = c;
-    chars.appendChild(s);
+  $("nickname").textContent = "「" + type.nick + "」";
+  $("tagline").textContent = type.tagline;
+  $("desc").textContent = type.desc;
+  $("weapon").textContent = type.weapon;
+  $("skins").textContent = type.skins;
+  $("strength").textContent = type.strength;
+  $("weakness").textContent = type.weakness;
+  $("quote").textContent = type.quote;
+  $("mates").textContent = type.mates;
+  $("rivals").textContent = type.rivals;
+  $("advice").textContent = type.advice;
+
+  const chars = $("chars"); chars.innerHTML = "";
+  type.chars.forEach(n => { const s = document.createElement("span"); s.className = "chip"; s.textContent = n; chars.appendChild(s); });
+
+  const dims = $("dims"); dims.innerHTML = "";
+  dimNames.forEach(d => {
+    const total = c[d.l] + c[d.r];
+    const leftPct = Math.round(c[d.l] / total * 100);
+    const chosen = c[d.l] >= c[d.r] ? d.l : d.r;
+    const row = document.createElement("div");
+    row.className = "dim";
+    row.innerHTML = '<div class="dim-label"><span>' + d.l + ' ' + leftPct + '%</span><span>' + d.name + '</span><span>' + (100 - leftPct) + '% ' + d.r + '</span></div>' +
+      '<div class="dim-track"><div class="dim-left" style="width:' + leftPct + '%"></div><div class="dim-right" style="width:' + (100 - leftPct) + '%"></div></div>' +
+      '<div class="dim-cap">' + dimCaps[chosen] + '</div>';
+    dims.appendChild(row);
   });
+
   $("result").classList.add("show");
   window.scrollTo({ top: 0, behavior: "smooth" });
-  window._resultText = "我打瓦的人格是 " + code + "「" + t.nick + "」，契合英雄：" + t.chars.join(" / ") + "。你是哪种瓦友？";
+  window._resultText = "我打瓦的人格是 " + code + "「" + type.nick + "」——" + type.tagline + " 契合英雄：" + type.chars.join(" / ") + "。你是哪种瓦友？ https://zzzq-l.github.io/valorant-mbti/valorant-mbti.html";
+  $("hint").textContent = "";
 }
 
 $("again").onclick = () => {
@@ -197,6 +482,7 @@ $("again").onclick = () => {
   $("result").classList.remove("show");
   $("quiz").style.display = "block";
   render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 $("copy").onclick = async () => {
@@ -205,7 +491,7 @@ $("copy").onclick = async () => {
     await navigator.clipboard.writeText(text);
     $("hint").textContent = "已复制，去发给朋友吧～";
   } catch (e) {
-    $("hint").textContent = "复制不了，你手动选中文字复制一下吧：" + text;
+    $("hint").textContent = "复制不了，你手动选中复制一下吧：" + text;
   }
 };
 
