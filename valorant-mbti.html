@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你是哪种瓦友？｜瓦罗兰特 MBTI</title>
+<style>
+  :root {
+    --red: #ff4655;
+    --dark: #0f1923;
+    --card: #1a242e;
+    --line: rgba(255,255,255,.08);
+    --mute: #8b979f;
+    --text: #f1efe8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(255,70,85,.22), transparent 60%),
+      radial-gradient(800px 500px at -10% 110%, rgba(85,150,255,.12), transparent 60%),
+      var(--dark);
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    display: flex; justify-content: center;
+    padding: 24px 16px 40px;
+  }
+  .wrap { width: 100%; max-width: 560px; }
+  .tag {
+    display: inline-block; font-size: 12px; letter-spacing: 3px;
+    color: var(--red); border: 1px solid rgba(255,70,85,.4);
+    padding: 4px 10px; border-radius: 2px; margin-bottom: 18px; font-weight: 600;
+  }
+  h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.15; letter-spacing: 1px; margin-bottom: 10px; }
+  h1 span { color: var(--red); }
+  .sub { color: var(--mute); font-size: 15px; line-height: 1.7; margin-bottom: 26px; }
+  .bar { height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width .3s ease; }
+  .count { font-size: 13px; color: var(--mute); margin-bottom: 22px; letter-spacing: 1px; }
+  .q { font-size: 21px; font-weight: 700; line-height: 1.55; margin-bottom: 20px; min-height: 66px; }
+  .opt {
+    display: block; width: 100%; text-align: left;
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-left: 3px solid rgba(255,70,85,.5);
+    border-radius: 6px; padding: 16px 18px; margin-bottom: 12px;
+    font-size: 16px; line-height: 1.6; cursor: pointer;
+    font-family: inherit; transition: transform .12s, border-color .12s, background .12s;
+  }
+  .opt b { color: var(--red); margin-right: 8px; }
+  .opt:hover { border-color: var(--red); background: #202d39; transform: translateX(3px); }
+  .opt:active { transform: scale(.985); }
+  .fade { animation: fade .28s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .result { display: none; }
+  .result.show { display: block; animation: fade .35s ease; }
+  .code {
+    font-size: clamp(54px, 16vw, 86px); font-weight: 900; letter-spacing: 6px;
+    color: var(--red); line-height: 1; margin-bottom: 8px;
+    text-shadow: 0 0 40px rgba(255,70,85,.35);
+  }
+  .nickname { font-size: 26px; font-weight: 800; margin-bottom: 18px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; }
+  .panel h3 { font-size: 12px; color: var(--red); letter-spacing: 3px; margin-bottom: 10px; font-weight: 700; }
+  .panel p { font-size: 16px; line-height: 1.75; color: #e4e1d8; }
+  .chars { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: rgba(255,70,85,.12); border: 1px solid rgba(255,70,85,.35); color: #ffd0d4; padding: 5px 14px; border-radius: 100px; font-size: 14px; }
+  .actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; min-width: 130px; padding: 13px 18px; border-radius: 6px; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 1px;
+    border: 1px solid var(--red); background: var(--red); color: #fff; transition: filter .15s;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--red); }
+  .hint { font-size: 13px; color: var(--mute); margin-top: 16px; text-align: center; min-height: 18px; }
+  footer { margin-top: 30px; font-size: 12px; color: #58636b; text-align: center; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">VALORANT · MBTI</div>
+  <h1>你是哪种<span>瓦友</span>？</h1>
+  <p class="sub">8 道题，看看你在瓦罗兰特里是哪一挂的。<br>凭第一反应选，别想太多。</p>
+
+  <div id="quiz">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="count" id="count">01 / 08</div>
+    <div class="q" id="qText"></div>
+    <div id="options"></div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="code" id="code"></div>
+    <div class="nickname" id="nickname"></div>
+    <div class="panel"><h3>你打瓦是这样的</h3><p id="desc"></p></div>
+    <div class="panel"><h3>契合的英雄</h3><div class="chars" id="chars"></div></div>
+    <div class="panel"><h3>一句话忠告</h3><p id="advice"></p></div>
+    <div class="actions">
+      <button class="btn" id="again">再测一次</button>
+      <button class="btn ghost" id="copy">复制结果</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <footer>仅供娱乐 · 跟你的段位没有任何关系</footer>
+</div>
+
+<script>
+const questions = [
+  { q: "开局倒计时刚结束，你是防守方——", a: ["开麦喊一句：「都去哪？说一声」", "E"], b: ["看队友往哪走，跟着就行", "I"] },
+  { q: "一波团打输了，下回合开始前——", a: ["开麦复盘两句：「刚那波别急着上」", "E"], b: ["自己心里想想，默默换个打法", "I"] },
+  { q: "进攻方，点已经报好了，要你封烟——", a: ["用练熟的老点位，闭眼都能扔中", "S"], b: ["临场估个角度，试试新扔法", "N"] },
+  { q: "你听到脚步声，但没看到人——", a: ["先报点：「A 大有人，两个」", "S"], b: ["开始猜他是不是绕后去了", "N"] },
+  { q: "队友一个关键技能放空了，还害你死了——", a: ["「你这个可以留到下一波」", "T"], b: ["「没事没事，下把打回来」", "F"] },
+  { q: "残局 1v2，手里还有技能和闪现——", a: ["算时间、算血线、找最优解", "T"], b: ["脑子里只有一个念头：别让队友失望", "F"] },
+  { q: "每一局开始前，你的习惯是——", a: ["先想好谁守哪、谁去哪", "J"], b: ["进去再说，见机行事", "P"] },
+  { q: "排位连跪两把之后——", a: ["停下来复盘，看看录像再打", "J"], b: ["再来一把，冲就完了", "P"] }
+];
+
+const types = {
+  ESTJ: { nick: "教学式指挥", desc: "开局站位你分好，谁不听指挥你点谁名。你的麦是队伍里最响的，报点比导航还准。输了不是你菜，是队友没跟上。", chars: ["炼狱", "零"], advice: "嗓门收一点点，队友不是不听，是听不过来。" },
+  ESTP: { nick: "热血单推人", desc: "哪里枪响往哪钻，不等队友，不等烟，先干了再说。要么一打三封神，要么第一个进观战席。", chars: ["雷兹", "不死鸟"], advice: "冲之前看一眼小地图，就一眼。" },
+  ESFJ: { nick: "队妈", desc: "谁没枪你丢，谁难受你哄，谁没血你奶。操心全队吃喝拉撒，自己是全场最后一个倒的。", chars: ["贤者", "斯凯"], advice: "你也得有人管，别总把自己的血包让出去。" },
+  ESFP: { nick: "气氛组组长", desc: "赢了嗷嗷叫，输了笑得更响。对你来说这局打得好不好不重要，重要的是玩得开心。", chars: ["不死鸟", "霓虹"], advice: "开心归开心，靶场也顺手去一趟。" },
+  ENTJ: { nick: "战术大脑", desc: "开局十秒钟，你已经在脑子里演完了一整套进攻。谁打哪、什么时候拉、什么时候转点，统统安排明白。", chars: ["零", "猎枭"], advice: "队友不是兵，偶尔问问他们想怎么打。" },
+  ENTP: { nick: "鬼点子王", desc: "你的想法一天八百个，每一个都让队友瞳孔地震。正经战术你不爱用，偏要搞点邪修。", chars: ["夜露", "霓虹"], advice: "骚套路先跟队友说一声，别让人猝不及防。" },
+  ENFJ: { nick: "带队大哥", desc: "一边布置战术一边给队友打气。谁心态崩了你第一个发现，还顺手把人扶起来。", chars: ["猎枭", "斯凯"], advice: "你也别太操心，有时候得让队友自己长。" },
+  ENFP: { nick: "快乐自由人", desc: "今天想玩啥英雄看心情，点位记不住几个但玩得很投入。打瓦对你来说就是大型社交现场。", chars: ["捷风", "不死鸟"], advice: "快乐是真的快乐，练枪也是真要练枪。" },
+  ISTJ: { nick: "老实打工人", desc: "该报的点一个不漏，该守的位置一步不移。不花哨，不骚操作，但队友永远知道你在哪。", chars: ["零", "炼狱"], advice: "偶尔也可以信一下自己的枪，别总等队友。" },
+  ISTP: { nick: "冷面枪男", desc: "话不多，枪很稳。语音里一片嘈嘈切切，你安安静静拉了一枪爆头。", chars: ["捷风", "蝰蛇"], advice: "偶尔开个麦，队友还以为你掉线了。" },
+  ISFJ: { nick: "默默守护者", desc: "队友一倒你第一个冲过去拉人，烟和闪都留着给队友用。赢了你不抢功，输了你不甩锅。", chars: ["贤者", "斯凯"], advice: "拉人前先确认没人蹲你，别把自己也搭进去。" },
+  ISFP: { nick: "手感选手", desc: "状态来了谁也挡不住，状态没了就蹲角落数弹壳。你不太爱说话，但枪法是个谜。", chars: ["霓虹", "捷风"], advice: "手感这东西吧，多热热身它就来。" },
+  INTJ: { nick: "冷面指挥", desc: "算得比谁都多，说得比谁都少。一句话说完，队友半天才反应过来原来你是在下大棋。", chars: ["零", "黑梦"], advice: "下棋的时候记得告诉队友你的棋子往哪走。" },
+  INTP: { nick: "理论大师", desc: "战术能给你讲半小时，什么烟怎么封、什么点位怎么卡，头头是道。一上战场：啊，我怎么死了。", chars: ["奇乐", "零"], advice: "理论都对，差的是开那把靶场。" },
+  INFJ: { nick: "安静读心", desc: "你总能在最意想不到的地方冒出来，好像提前知道对面要去哪。队友一回头，你已经把人处理了。", chars: ["黑梦", "斯凯"], advice: "别总一个人扛，偶尔也叫上队友。" },
+  INFP: { nick: "佛系看风景", desc: "输赢随缘，打着打着开始看地图风景。但队友一句「打得好」，你能开心一整晚。", chars: ["暮蝶", "贤者"], advice: "你其实不菜，就是对自己太客气了。" }
+};
+
+let idx = 0;
+const answers = [];
+
+const $ = id => document.getElementById(id);
+
+function render() {
+  if (idx >= questions.length) return showResult();
+  const cur = questions[idx];
+  $("quiz").classList.remove("fade"); void $("quiz").offsetWidth; $("quiz").classList.add("fade");
+  $("count").textContent = String(idx + 1).padStart(2, "0") + " / " + String(questions.length).padStart(2, "0");
+  $("barFill").style.width = (idx / questions.length * 100) + "%";
+  $("qText").textContent = cur.q;
+  const box = $("options");
+  box.innerHTML = "";
+  [["A", cur.a], ["B", cur.b]].forEach(([letter, opt]) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = "<b>" + letter + "</b>" + opt[0];
+    btn.onclick = () => {
+      answers.push(opt[1]);
+      idx++;
+      render();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function calc() {
+  const count = l => answers.filter(x => x === l).length;
+  const dim = (a, b) => count(a) >= count(b) ? a : b;
+  return dim("E", "I") + dim("S", "N") + dim("T", "F") + dim("J", "P");
+}
+
+function showResult() {
+  $("barFill").style.width = "100%";
+  $("count").textContent = "08 / 08";
+  $("quiz").style.display = "none";
+  const code = calc();
+  const t = types[code];
+  $("code").textContent = code;
+  $("nickname").textContent = "「" + t.nick + "」";
+  $("desc").textContent = t.desc;
+  $("advice").textContent = t.advice;
+  const chars = $("chars");
+  chars.innerHTML = "";
+  t.chars.forEach(c => {
+    const s = document.createElement("span");
+    s.className = "chip";
+    s.textContent = c;
+    chars.appendChild(s);
+  });
+  $("result").classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  window._resultText = "我打瓦的人格是 " + code + "「" + t.nick + "」，契合英雄：" + t.chars.join(" / ") + "。你是哪种瓦友？";
+}
+
+$("again").onclick = () => {
+  idx = 0; answers.length = 0;
+  $("result").classList.remove("show");
+  $("quiz").style.display = "block";
+  render();
+};
+
+$("copy").onclick = async () => {
+  const text = window._resultText || "";
+  try {
+    await navigator.clipboard.writeText(text);
+    $("hint").textContent = "已复制，去发给朋友吧～";
+  } catch (e) {
+    $("hint").textContent = "复制不了，你手动选中文字复制一下吧：" + text;
+  }
+};
+
+render();
+</script>
+</body>
+</html>
