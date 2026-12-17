@@ -124,6 +124,8 @@
 
     <div class="panel"><h3>你的四维画像</h3><div id="dims"></div></div>
 
+    <div class="panel" id="boundaryPanel" style="display:none"><h3>先别急着对号入座</h3><p id="boundaryText"></p></div>
+
     <div class="panel"><h3>你打瓦是这样的</h3><p id="desc"></p></div>
 
     <div class="panel"><h3>起枪哲学</h3><p id="weapon"></p></div>
@@ -237,7 +239,7 @@ const types = {
   },
   ESTP: {
     nick: "热血单推人", tagline: "烟还没散，人已经上去了。",
-    desc: "你不是不知道要等队友，你就是懒得等。看见人就想点，听见枪声就想追，残局越乱你越兴奋。打得好一打三封神，打不好第一个上观战席。你从不复盘太久，输了下一把再冲就完了。",
+    desc: "别被 ESTP 这四个字母骗了，你不一定是那种没脑子的莽夫。你只是更信自己的第一反应：看见机会就上，听见枪声就想追，残局越乱你越兴奋。很多 ESTP 其实心细得很，冲之前早把对面站位、血量、技能在心里过了一遍，只是懒得说出来。打得好一打三封神，打不好也认，输了下一把再冲就完了。",
     weapon: "幻象或者干脆骇灵，见面先泼一梭子再说。经济是什么？能起就起，起不了就手枪硬冲。",
     skins: "花里胡哨、换弹动作越拽越爱，最好身上还带点光。",
     chars: ["雷兹", "不死鸟"],
@@ -466,8 +468,25 @@ function showResult() {
   $("quiz").style.display = "none";
 
   const c = counts();
-  let code = "";
-  dimNames.forEach(d => { code += c[d.l] >= c[d.r] ? d.l : d.r; });
+  const chosenMap = {};
+  const borderline = [];
+  const ties = [];
+  dimNames.forEach(d => {
+    const diff = c[d.l] - c[d.r];
+    let chosen;
+    if (diff > 0) chosen = d.l;
+    else if (diff < 0) chosen = d.r;
+    else {
+      for (let i = answers.length - 1; i >= 0; i--) {
+        if (answers[i] === d.l || answers[i] === d.r) { chosen = answers[i]; break; }
+      }
+      if (!chosen) chosen = d.l;
+      ties.push(d);
+    }
+    chosenMap[d.l] = chosen;
+    if (Math.abs(diff) <= 2) borderline.push(d);
+  });
+  const code = dimNames.map(d => chosenMap[d.l]).join("");
   const type = types[code];
 
   $("code").textContent = code;
@@ -490,14 +509,34 @@ function showResult() {
   dimNames.forEach(d => {
     const total = c[d.l] + c[d.r];
     const leftPct = Math.round(c[d.l] / total * 100);
-    const chosen = c[d.l] >= c[d.r] ? d.l : d.r;
+    const chosen = chosenMap[d.l];
+    const tieNote = c[d.l] === c[d.r] ? '<br><span style="color:#ffb3b8">本维度 ' + c[d.l] + ':' + c[d.r] + ' 平票，按你最后一题的选择算成了 ' + chosen + '。</span>' : '';
     const row = document.createElement("div");
     row.className = "dim";
     row.innerHTML = '<div class="dim-label"><span>' + d.l + ' ' + leftPct + '%</span><span>' + d.name + '</span><span>' + (100 - leftPct) + '% ' + d.r + '</span></div>' +
       '<div class="dim-track"><div class="dim-left" style="width:' + leftPct + '%"></div><div class="dim-right" style="width:' + (100 - leftPct) + '%"></div></div>' +
-      '<div class="dim-cap">' + dimCaps[chosen] + '</div>';
+      '<div class="dim-cap">' + dimCaps[chosen] + tieNote + '</div>';
     dims.appendChild(row);
   });
+
+  let boundaryHtml;
+  if (borderline.length === 0) {
+    boundaryHtml = "四个维度的倾向都挺清楚，没有哪一项只差一两题。";
+  } else {
+    const names = borderline.map(d => d.name + "（" + c[d.l] + ":" + c[d.r] + "）").join("、");
+    boundaryHtml = "你是 <b>" + code + "</b>，但 <b>" + names + "</b> 分差不超过两题，属于偏得比较浅的。";
+    const flips = [];
+    borderline.forEach(d => {
+      const flipped = Object.assign({}, chosenMap);
+      flipped[d.l] = chosenMap[d.l] === d.l ? d.r : d.l;
+      const alt = dimNames.map(x => flipped[x.l]).join("");
+      if (alt !== code) flips.push(alt + "「" + types[alt].nick + "」");
+    });
+    if (flips.length) boundaryHtml += "要是某一道题换个答案，你就可能是 " + flips.slice(0, 2).join(" 或 ") + "。";
+    boundaryHtml += "别把四字母当死标签——偏得浅的维度，本来就能两头都沾一点。";
+  }
+  $("boundaryText").innerHTML = boundaryHtml;
+  $("boundaryPanel").style.display = "block";
 
   $("result").classList.add("show");
   window.scrollTo({ top: 0, behavior: "smooth" });
